@@ -49,7 +49,7 @@ The second thing is that I've spent the last few years in a physics department. 
 
 ## How to think about it
 
-With those two influences in mind, here is my sense of the right kind of approach. Schematically, what I have in mind is a dynamical system, comprised of two agents coupled to a world. Graphically:
+With those two influences in mind, here is my sense of the right kind of approach. (I'll note that this general kind of approach isn't coming from nowhere; there has been a lot of work on language emergence using iterated games, multiagent RL, and information theory that it in this spirit). Schematically, what I have in mind is a dynamical system, comprised of two agents coupled to a world. Graphically:
 
 ```mermaid
 flowchart LR

@@ -2,6 +2,9 @@
 title: "The siren call of symbolic AI"
 date: 2022-06-22T18:11:57+01:00
 draft: True
+description: "The siren call of symbolic AI"
+series: "The Concept of Mind"
+seriesOrder: "3"
 ---
 
 <script type="text/javascript" async
@@ -33,6 +36,79 @@ draft: True
   });
 
 </script>
+
+
+This series is about how interpretability research is grounded in the intuitions of symbolic AI, and the category error at its root.  The goal in this section, therefore, is to paint a picture of what these intuitions are.
+
+# The bridge
+
+The key idea of symbolic AI is to borrow the principles from computer science that emerged to think about abstraction in the context of programs and apply it to cognition.
+
+The key characteristic of Symbolic AI is that it takes its
+    by analogy from computer science.
+
+To illustrate what these principles are, consider a calculator program, which loads a string of symbols from a file, like "9 + 3" and prints "True" if it's prime, otherwise "False". 
+
+A program that expresses this function from strings to strings can be broken down into parts:
+
+diagram
+
+First, the program needs to parse the string into a tree of symbols:
+
+```
+    9
+   +  3
+```
+
+Then it evaluates it, to get a number: 12. At this point, it has gleaned the abstract object, a number, and can do the meat of the work, which is to check if it is prime.
+
+The idea of symbolic AI is to treat a person's brain as hardware running programs not unlike the calculator above. The input, instead of a file, is a stream of sensory data. The output is motor movements. For instance, suppose we want to understand what happens when a person is asked a question like "Is it sunny outside?" and answers "Yes". First, the brain needs to parse the question into a grammatical representation; this requires several stages, that turn the acoustic signal into a series of abstract phonemes, then words, and then arrive at a grammatical structure for the sentence.
+
+```
+todo
+```
+
+This is then evaluated, to return a property that can be checked (the weather outside). At this point, the mind has a semantic representation of the question, and can consult its knowledge about the world. This is gathered from other sensory data (looking outside), following a similar pipeline of parsing and evaluation. Putting these together, an answer is obtained:
+
+diagram
+
+## probability
+
+The analogy to software can sustain this development: with that in mind we can extend our calculator example to a probabilistic setting. Imagine, for instance, that the input file has been corrupted with noise. Then the program needs to solve an inverse problem, obtaining a belief distribution over possible files, which in turn leads to a belief distribution over possible evaluations. This uncertainty is propagated all the way through to the final answer.
+
+
+## Boundaries
+
+In both the calculator and the sketch of a cognitive system, the problem divides into a boundary part and a core. The boundary is extracting the information from the input (whether text file or acoustic/visual signal), and encoding that information again into an action. The core is the manipulation of the content.
+
+When programming, the interesting stuff tends to happen in the core, not the boundaries, and this intuition seeps over to symbolic AI, where at least historically, one gets the impression that the task of extracting information from a sentence or visual scene is assumed to be basically straightforward, if fiddly work.
+
+It is worth noting at this point that symbolic AI never got off the ground, in large part because the boundaries are not easy at all. 
+Even something as apparently simple as extracting the phonemes from an acoustic signal, or the objects from a visual signal are riddled with conceptual difficulties in understanding what   
+
+The boundary problem is so hard, in fact, that you might wonder if there is something wrong with this picture.
+
+that sensory data (form) gets processed into information about the world (content). The real work then happens at the level of content. For instance, 
+    in a program: boundaries versus the main part
+    The journey from form to content (and back to form again) does not take center stage in symbolic AI: it is 
+        (This is a telling sign of the category error that we will soon return to.)
+
+take the analogy to the calculator program seriously
+
+The way this relates to cognition is as follows. The brain is envisioned 
+
+### jaynes
+
+Cognition is a target for the practice of Bayesian statistics in two ways. First in the sense that an animal can be viewed as an unknown system mapping from input (sensory data) to output (actions), for which the goal of the scientist is to discover this mapping. Here the statistical problem takes the form of a regression, in which input-output pairs are the data, which help pin down the true mapping.
+
+input - |?| - output
+describe the prior, then extract the posterior by inference
+
+    footnote: Probability Theory: The Logic of Science gestures at this second use of Bayesian stats. As a thought experiment to motivate Bayesian inference, Jaynes has the reader imagine they are trying to design a robot that transforms sensory data into a belief about the state of the world. 
+        In *The Logic of Science*, he motivates his construction of the rules of Bayesian inference by having the reader imagine the task of building a robot that collects data and transforms it into coherent information about the world.
+
+
+
 
 
 ## Language
@@ -255,6 +331,84 @@ graph LR
 To put it more succinctly: to believe that translation is possible is to belief that semantic content is a sufficient statistic of the various written forms.
 
 
+## Locality
+
+
+... For this reason, we tend to assume that learning is hierarchical, with local inferences building on each other towards more and more abstract concepts. 
+Imagine a baby crawling around an apartment, learning how to process the world.
+We imagine that they start learning to identify edges, 
+hmm
+    corners, 
+    hierarchical
+    each thing is defined locally
+
+Locality is one of those broad 
+
+Locality requires some notion of distance - in physical settings this is distance in space. As an example, consider the Ising model:
+
+Ising model  
+
+The energy of a site is $E(s_i) = \sum_{(s_j) \in N(i)} s_i s_j$. This is a local property, in that it depends only on the site in question and its neighbors. (The total energy of the system is the sum of these local energies at each site)
+
+By contrast, a global energy would be one where the energy of all sites depended on the energy of all other sites. Imagine, for example, an energy function that assigned 1 to all configurations with a prime number of spin ups, and otherwise minus 1.
+
+ooh idea: cold phase pushes towards a global energy function, in the sense that you could have a global energy function
+
+
+<!-- (As an aside on physics, it is conventional to consider not the density, but the negative log density, which is the energy, or in field theory contexts, the action. In that case, the point is that the energy is the sum, or integral of terms which only include neighbors. In a continuous setting, the terms with nearest neighbors become terms with gradients.) -->
+
+
+Perception of the world is often assumed to be local in a similar sense. For instance, looking around the room you are in, you see a variety of objects, maybe a couch, a wall, etc. These have properties which are apparently local: the color of the wall can be determined by reference to the wall - it has nothing to do with the weight of the couch.
+
+Similarly, when you hear an acoustic signal, for instance someone saying the word "cap", you recover a phonological representation, /cap/. 
+
+The idea is that the phonetic form is a local property of this acoustic segment
+
+Note that information about perception is not local in the same way. That is, whether you believe that the acoustic signal corresponded to a /p/ or /b/ could depend on whether you thought your interlocutor said "cap" or "cab", which might depend on whether the sentence they said, "I bought a cap(b)" was more plausible for a hat or a car. This might depend on everything you know about them. 
+
+So the claim is merely that, in the world, there are various latent properties of objects which are local properties.
+
+
+acoustic signal: /p/ is local.
+
+The property of being alive is a local property of an animal.
+
+
+## Mario
+
+It is useful to turn to an example where the nature of the world is not subject to debate. A computer game, where the world is designed, provides this nicely. 
+
+figure of baby ai
+
+Here, if you are playing the game, 
+
+This is a world of
+
+From a player's perspective, the world is an array of pixels. But the latent structure 
+
+the world is pixels, the representation is a scene graph (inferred by inverse graphics)
+
+photo of the world - scene graph (visual genome)
+
+Color: the color of the flower isn't a property of the world: why not? 
+
+so where does the scene graph live? effective description of the agent: effective means as if real: like reification of a probabilistic thing: the object that would...
+    thin about the replica trick: the effective theory of the material: the action doesn't describe any real system: rather, it is the effect of integrating over your uncertainty (not a thing in the world), that renormalizes (puts in the world) a thing
+
+    I think I understand a thing about renormalization and pragmatics that only I understand
+
+    the agent is unknown: it's like a system, but with quenched disorder: integrating this out 
+
+        more generally: unreal objects are effective, arising from uncertainty
+
+        scene graph lives in description of the agent as: input -> scene graph -> action, but no actual agent does this
+
+
+
+
+
+
+
 
 ## Returning to the debate
 
@@ -292,3 +446,46 @@ humans are exposed to an enormous non-stop multimodal stream of data, and what's
 The other set of arguments are what you could call *appeals to "duh!"*. They go like this: people can identify grammatical structure, visual structure (objects in a scene), and many other symbolic objects that appear in cognition. When someone tells me that my keys are in the kitchen, and I go to the kitchen, it would be bizarre to understand that behavior in terms of the acoustic signal I receive and the motor movements I make. It just seems obvious that these things are *there* and need to be worked into AI systems.
 
 While there are ways to respond to both these criticisms, it is futile, of course, to try to give a final word on which side is right.
+
+
+## jaynes
+
+Jaynes' vision is for Bayesian probability to serve as a foundation for the sciences, a point which he argues its originators like Laplace and Bernoulli well understood. In cosmology and astrophysics, Bayesian inference does indeed play a key role. Here, the scientist's uncertainty might be on the location $\theta$ of a planet, and the data $D$ is collected by telescopes. The description of the uncertainty is then 
+
+$p(\theta | D) \propto p(D | \theta) p(\theta)$ (underlined with posterior, likelihood, prior)
+
+Typically, you compute this "posterior probability" $p(\theta| D)$ using some approximate method, a procedure often called "performing inference".
+
+Given the obvious scientific applications of reasoning rationally under incomplete information -- as Jaynes argues, that situation describes all of science -- it is interesting that one of the main legacies of Jaynes' statistical work is in the study of cognition. Here the goal is to understand how humans (and other animals) process "data" from their senses, transform it into information about the world, and how they take actions. Or more succinctly: how intelligence works.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## The mind as software
+
+the age of computation 
+    concretized this intuition by taking it literally, and trying to describe (and implement) the mind as an actual program. In this vision, the rules of grammar of human languages are exactly like the rules of programming language syntax, the meanings of sentences are exactly the same as the meanings of mathematical propositions or programs, planning is a search algorithm, memory is a database, and so on.
+
+    The intricacy of these small analogies, building into a larger bridge give a sense that computation was the right tool for describing cognition in the same way that, for example, calculus is the right tool to describe motion, or that linear algebra is the right tool to describe the quantum world. 
+
+If these "symbolic" intuitions seem less ubiquitous in the deep learning era, it's worth bearing in mind the field of interpretability research, which tries to extract from 
+
+    interpretability research reveals a diehard intuition that underneath 
+        is a symbolic
+            struggling to get out.
+
+Modularly breaking hard problems into smaller ones is a standard theme of computer science, and via the central analogy
+     the claim is that it is key to how the mind does its thing.

@@ -1,14 +1,18 @@
 --------------------------------------------------------------------------------
 {-# LANGUAGE OverloadedStrings #-}
 
+import           Control.Applicative  (empty)
+import           Control.Monad        (filterM)
 import           Data.Char            (isAlphaNum, isSpace, toLower)
-import           Data.List            (intercalate, isPrefixOf)
+import           Data.List            (groupBy, intercalate, isPrefixOf, sortOn)
+import           Data.Maybe           (fromMaybe, listToMaybe, mapMaybe)
 import qualified Data.Text            as T
 import           Hakyll
 import           System.FilePath      (takeBaseName, (</>))
 import           Text.Pandoc.Definition
 import           Text.Pandoc.Options
 import           Text.Pandoc.Walk      (walk)
+import           Text.Read            (readMaybe)
 
 --------------------------------------------------------------------------------
 
@@ -46,13 +50,11 @@ main = hakyllWith config $ do
             >>= loadAndApplyTemplate "templates/default.html" defaultContext
             >>= relativizeUrls
 
-    -- Blog posts (published only; skip section index)
+    -- Blog posts. draft: true keeps a post off the site, including
+    -- series chapters, until that flag is turned off.
     matchMetadata blogPattern (not . isDraftMeta) $ do
         route blogRoute
-        compile $ pandocCompiler'
-            >>= loadAndApplyTemplate "templates/post.html"    postCtx
-            >>= loadAndApplyTemplate "templates/default.html" postCtx
-            >>= relativizeUrls
+        compile compilePost
 
     -- Stuff posts (published only; skip section index)
     matchMetadata stuffPattern (not . isDraftMeta) $ do
@@ -66,8 +68,14 @@ main = hakyllWith config $ do
     create ["blog/index.html"] $ do
         route idRoute
         compile $ do
-            posts <- recentFirst =<< loadAll blogPattern
-            let ctx = listField "posts" postCtx (return posts)
+            posts <- recentFirst =<< filterM isPublished =<< loadAll blogPattern
+            seriesItems <- mapM makeItem =<< loadSeriesGroups
+            let hasSeries = if null seriesItems
+                    then mempty
+                    else constField "hasSeries" "yes"
+                ctx = listField "posts" postCtx (return posts)
+                   <> listField "series" seriesGroupCtx (return seriesItems)
+                   <> hasSeries
                    <> constField "title" "Blog"
                    <> defaultContext
             makeItem ""
@@ -81,6 +89,7 @@ main = hakyllWith config $ do
         compile $ do
             posts <- recentFirst =<< loadAll stuffPattern
             let ctx = listField "posts" postCtx (return posts)
+                   <> listField "series" seriesGroupCtx (return [])
                    <> constField "title" "Misc"
                    <> defaultContext
             makeItem ""
@@ -92,7 +101,9 @@ main = hakyllWith config $ do
     create ["atom.xml"] $ do
         route idRoute
         compile $ do
-            posts <- fmap (take 20) . recentFirst =<< loadAll blogPattern
+            posts <- fmap (take 20) . recentFirst
+                 =<< filterM isPublished
+                 =<< loadAll blogPattern
             let feedCtx = postCtx <> bodyField "description"
             renderAtom feedConfiguration feedCtx posts
 
@@ -100,7 +111,9 @@ main = hakyllWith config $ do
 -- Patterns
 
 blogPattern :: Pattern
-blogPattern = "content/blog/*.md" .&&. complement "content/blog/_index.md"
+blogPattern =
+    ("content/blog/*.md" .||. "content/blog/*/*.md")
+        .&&. complement "content/blog/_index.md"
 
 stuffPattern :: Pattern
 stuffPattern = "content/stuff/*.md" .&&. complement "content/stuff/_index.md"
@@ -174,6 +187,18 @@ isDraftMeta meta =
         Just s  -> map toLower s `elem` ["true", "yes", "1"]
         Nothing -> False
 
+isPublished :: Item a -> Compiler Bool
+isPublished item = do
+    meta <- getMetadata (itemIdentifier item)
+    pure (not (isDraftMeta meta))
+
+compilePost :: Compiler (Item String)
+compilePost =
+    pandocCompiler'
+        >>= loadAndApplyTemplate "templates/post.html"    postCtx
+        >>= loadAndApplyTemplate "templates/default.html" postCtx
+        >>= relativizeUrls
+
 --------------------------------------------------------------------------------
 -- Routes
 
@@ -219,7 +244,152 @@ homeCtx =
 postCtx :: Context String
 postCtx =
     dateField "date" "%e %B %Y"
+    <> seriesFields
     <> defaultContext
+
+--------------------------------------------------------------------------------
+-- Series
+
+data SeriesGroup = SeriesGroup
+    { sgTitle :: String
+    , sgParts :: [Item String]
+    }
+
+data Ann = Ann
+    { annName  :: String
+    , annOrder :: Int
+    , annItem  :: Item String
+    }
+
+data Sibling = Sibling
+    { sibOrder :: Int
+    , sibId    :: Identifier
+    , sibTitle :: String
+    }
+
+readOrder :: Maybe String -> Int
+readOrder = maybe maxBound (fromMaybe maxBound . readMaybe)
+
+loadSeriesGroups :: Compiler [SeriesGroup]
+loadSeriesGroups = do
+    posts <- loadAll blogPattern
+    named <- mapM annotate posts
+    let members = [ann | Just ann <- named]
+        grouped = groupBy onAnn (sortOn annName members)
+    pure (mapMaybe toGroup grouped)
+  where
+    onAnn a b = annName a == annName b
+    toGroup grp = case grp of
+        first : _ : _ ->
+            Just (SeriesGroup (annName first) (map annItem (sortOn annOrder grp)))
+        _ -> Nothing
+
+annotate :: Item String -> Compiler (Maybe Ann)
+annotate item = do
+    meta <- getMetadata (itemIdentifier item)
+    pure $ case lookupString "series" meta of
+        Just name | not (all isSpace name) ->
+            Just (Ann name (readOrder (lookupString "seriesOrder" meta)) item)
+        _ -> Nothing
+
+seriesGroupCtx :: Context SeriesGroup
+seriesGroupCtx =
+    field "title"  (\(Item _ g) -> pure (sgTitle g))
+    <> field "anchor" (\(Item _ g) -> pure (slugify (sgTitle g)))
+    <> listFieldWith "parts" seriesPartCtx (\(Item _ g) -> pure (sgParts g))
+
+seriesPartCtx :: Context String
+seriesPartCtx =
+    field "draftLabel" draftLabel
+    <> postCtx
+
+draftLabel :: Item a -> Compiler String
+draftLabel item = do
+    meta <- getMetadata (itemIdentifier item)
+    if isDraftMeta meta then pure "draft" else empty
+
+seriesFields :: Context String
+seriesFields =
+    field "series" (\item -> seriesName item >>= maybe empty pure)
+    <> field "seriesOrder" (\item -> lookupItemMeta item "seriesOrder" >>= maybe empty pure)
+    <> field "seriesKicker" (\item -> do
+            _ <- seriesName item >>= maybe empty pure
+            order <- lookupItemMeta item "seriesOrder"
+            if order == Just "0" then empty else pure "yes")
+    <> field "seriesUrl" (\item -> do
+            name <- seriesName item >>= maybe empty pure
+            pure ("/blog/#" ++ slugify name))
+    <> field "seriesNav" (\item -> do
+            (prev, next) <- itemNeighbors item
+            case (prev, next) of
+                (Nothing, Nothing) -> empty
+                _                  -> pure "yes")
+    <> field "seriesPrevTitle" (\item -> neighborTitle fst item)
+    <> field "seriesPrevUrl" (\item -> neighborUrl fst item)
+    <> field "seriesNextTitle" (\item -> neighborTitle snd item)
+    <> field "seriesNextUrl" (\item -> neighborUrl snd item)
+
+lookupItemMeta :: Item a -> String -> Compiler (Maybe String)
+lookupItemMeta item key = do
+    meta <- getMetadata (itemIdentifier item)
+    pure (lookupString key meta)
+
+seriesName :: Item a -> Compiler (Maybe String)
+seriesName item = do
+    m <- lookupItemMeta item "series"
+    pure $ case m of
+        Just s | not (all isSpace s) -> Just s
+        _                            -> Nothing
+
+neighborTitle :: ((Maybe Sibling, Maybe Sibling) -> Maybe Sibling)
+              -> Item a -> Compiler String
+neighborTitle pick item = do
+    sibs <- itemNeighbors item
+    case pick sibs of
+        Just sib -> pure (sibTitle sib)
+        Nothing  -> empty
+
+neighborUrl :: ((Maybe Sibling, Maybe Sibling) -> Maybe Sibling)
+            -> Item a -> Compiler String
+neighborUrl pick item = do
+    sibs <- itemNeighbors item
+    case pick sibs of
+        Just sib -> urlOf (sibId sib)
+        Nothing  -> empty
+
+itemNeighbors :: Item a -> Compiler (Maybe Sibling, Maybe Sibling)
+itemNeighbors item = do
+    name <- seriesName item
+    case name of
+        Nothing -> pure (Nothing, Nothing)
+        Just n  -> do
+            sibs <- seriesSiblings n
+            pure (neighbors (itemIdentifier item) sibs)
+
+seriesSiblings :: String -> Compiler [Sibling]
+seriesSiblings name = do
+    ids <- getMatches blogPattern
+    fmap (sortOn sibOrder . concat) $ mapM one ids
+  where
+    one ident = do
+        meta <- getMetadata ident
+        pure $ case lookupString "series" meta of
+            Just n | n == name ->
+                [ Sibling
+                    (readOrder (lookupString "seriesOrder" meta))
+                    ident
+                    (fromMaybe "Untitled" (lookupString "title" meta))
+                ]
+            _ -> []
+
+neighbors :: Identifier -> [Sibling] -> (Maybe Sibling, Maybe Sibling)
+neighbors ident sibs =
+    case break ((== ident) . sibId) sibs of
+        (before, _ : after) -> (listToMaybe (reverse before), listToMaybe after)
+        _                   -> (Nothing, Nothing)
+
+urlOf :: Identifier -> Compiler String
+urlOf ident = getRoute ident >>= maybe empty (pure . toUrl)
 
 --------------------------------------------------------------------------------
 -- Feed

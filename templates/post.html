@@ -1,5 +1,8 @@
 <article class="post">
   <header class="post-header">
+    $if(seriesKicker)$
+    <p class="series-kicker">This is an essay in the series <a href="$seriesUrl$">“$series$”</a>$if(seriesOrder)$, part $seriesOrder$$endif$.</p>
+    $endif$
     <h1 class="post-title">$title$</h1>
     $if(date)$
     <p class="post-meta">$date$</p>
@@ -8,4 +11,14 @@
   <div class="post-body">
     $body$
   </div>
+  $if(seriesNav)$
+  <nav class="series-nav">
+    $if(seriesPrevTitle)$
+    <p><span class="series-nav-label">Previous</span><a href="$seriesPrevUrl$">$seriesPrevTitle$</a></p>
+    $endif$
+    $if(seriesNextTitle)$
+    <p><span class="series-nav-label">Next</span><a href="$seriesNextUrl$">$seriesNextTitle$</a></p>
+    $endif$
+  </nav>
+  $endif$
 </article>

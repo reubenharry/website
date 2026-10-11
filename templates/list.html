@@ -1,6 +1,19 @@
 <section class="listing">
   <h1 class="post-title">$title$</h1>
   <ul class="post-list">
+    $for(series)$
+    <li class="series-item" id="$anchor$">
+      <span class="series-title">$title$</span>
+      <ul class="series-parts">
+        $for(parts)$
+        <li>
+          <a href="$url$">$if(seriesOrder)$<span class="series-order">$seriesOrder$</span>$endif$$title$</a>
+          <span class="post-meta">$if(draftLabel)$draft · $endif$$if(date)$$date$$endif$</span>
+        </li>
+        $endfor$
+      </ul>
+    </li>
+    $endfor$
     $for(posts)$
     <li>
       <a href="$url$">$title$</a>
