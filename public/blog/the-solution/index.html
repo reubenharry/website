@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Solution</title>
+  <link rel="stylesheet" href="../../css/default.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom" href="../../atom.xml">
+  
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../../">Reuben Cohn-Gordon</a>
+      <nav class="site-nav">
+        <a href="../../">Home</a>
+        <a href="../../research/">Research</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../stuff/">Misc</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <article class="post">
+  <header class="post-header">
+    
+    <p class="series-kicker">This is an essay in the series <a href="../../blog/#the-problem-with-interpretability">“The Problem with Interpretability”</a>, part 5.</p>
+    
+    <h1 class="post-title">The Solution</h1>
+    
+    <p class="post-meta">21 September 2026</p>
+    
+  </header>
+  <div class="post-body">
+    <p>end to end is feature, not bug</p>
+<p>joint inference of the manifest image and the agent’s inference:</p>
+<p>perception of scene:
+agent model is joint p(manifest, physical)</p>
+<pre><code>what is fixing the manifest image, so that it isn't totally unconstrained:
+    consider a version of the manifest image where the world is made of big green spheres:
+        this will do a poor job at explaining agent's behavior
+
+    so really we are finding an effective model of agent's behavior</code></pre>
+  </div>
+  
+  <nav class="series-nav">
+    
+    <p><span class="series-nav-label">Previous</span><a href="../../blog/the-problem/index.html">The Problem</a></p>
+    
+    
+  </nav>
+  
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>Contact: reubenharry at gmail dot com</p>
+      <p>Built with <a href="https://jaspervdj.be/hakyll/">Hakyll</a></p>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (document.querySelector(".mermaid")) {
+      mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+      mermaid.run();
+    }
+  </script>
+  
+</body>
+</html>

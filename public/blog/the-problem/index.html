@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Problem</title>
+  <link rel="stylesheet" href="../../css/default.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom" href="../../atom.xml">
+  
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../../">Reuben Cohn-Gordon</a>
+      <nav class="site-nav">
+        <a href="../../">Home</a>
+        <a href="../../research/">Research</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../stuff/">Misc</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <article class="post">
+  <header class="post-header">
+    
+    <p class="series-kicker">This is an essay in the series <a href="../../blog/#the-problem-with-interpretability">“The Problem with Interpretability”</a>, part 5.</p>
+    
+    <h1 class="post-title">The Problem</h1>
+    
+    <p class="post-meta">21 September 2026</p>
+    
+  </header>
+  <div class="post-body">
+    <p>message: a good explanation is a prediction, and this in general can’t be done unless the network is compressible.</p>
+<p>What is interpretability research actually trying to achieve? What is an explanation of a neural net?</p>
+<p>to reveal the algorithm implicit in</p>
+<p>What these algorithm is depends on the task, of course. When a neural net is tasked with solving a problem with a known specification, like adding numbers, or winning at chess, it is natural (and I think correct) to believe that the solution that a neural net arrives at must implicitly contain the structure needed to
+For example, work on <a href>how neural nets learn modular arithmetic</a> shows not only that this algorithm can be found, but that it does so in a way that involves the abstractions native to that domain (irreducible representations, and so on).</p>
+<p>When it comes to intelligence more broadly, the task is less clear, but broadly speaking, one might say that it is to predict the future. To this end, an agent must extract a belief about the state of the world from its multi-modal sensory inputs, and reason and take actions based on that inferred belief. One can make this precise with Bayesian RL agents, and indeed, this is a research program in cognitive science.</p>
+<p>Crucially, the nature of what the agent is doing depends on what you think the world is like. Suppose you have the Mario view of the world, where</p>
+<p>Then the agent must be extracting
+This is the perspective of symbolic AI</p>
+<p>But if the manifest image is not the world, then this is not what is happening.</p>
+<p>For example, if phlogiston
+is part of the world, then an agent that
+But if it isn’t, then an agent needs to do no such thing.</p>
+<p>The point here is that everything in AI comes down to the relationship between the manifest image and the scientific image.</p>
+<p>From the perspective of symbolic AI, neural nets were met with a predictable scepticism, because they contravened all the principles of software engineering that</p>
+<p>a view that they didn’t <em>really</em> work</p>
+<p>As time has progressed, the obvious success of deep learning has meant that this view is untenable. The natural bastion, for people who
+is that a neural net is just a very obfuscated symbolic AI program, and a complex scientific investigation can unwrap that</p>
+<p>On this view, the benefit of deep learning is that it is just a clever way of learning the right symbolic AI program.</p>
+<p>Whether this is true or not depends on whether you believe that the problem at hand has symbolic structure which ought to be represented in order to do the job well.</p>
+  </div>
+  
+  <nav class="series-nav">
+    
+    <p><span class="series-nav-label">Previous</span><a href="../../blog/conditional-independence/index.html">Conditional Independence</a></p>
+    
+    
+    <p><span class="series-nav-label">Next</span><a href="../../blog/the-solution/index.html">The Solution</a></p>
+    
+  </nav>
+  
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>Contact: reubenharry at gmail dot com</p>
+      <p>Built with <a href="https://jaspervdj.be/hakyll/">Hakyll</a></p>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (document.querySelector(".mermaid")) {
+      mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+      mermaid.run();
+    }
+  </script>
+  
+</body>
+</html>

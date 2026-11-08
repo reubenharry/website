@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thing</title>
+  <link rel="stylesheet" href="../../css/default.css">
+  <link rel="alternate" type="application/atom+xml" title="Atom" href="../../atom.xml">
+  
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="site-title" href="../../">Reuben Cohn-Gordon</a>
+      <nav class="site-nav">
+        <a href="../../">Home</a>
+        <a href="../../research/">Research</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../stuff/">Misc</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <article class="post">
+  <header class="post-header">
+    
+    <h1 class="post-title">Thing</h1>
+    
+    <p class="post-meta">22 June 2022</p>
+    
+  </header>
+  <div class="post-body">
+    <p>hacks: how they fit in</p>
+<p>conditional independence: e.g. phonology to semantics: fun to write about, and telling</p>
+<p>refocus as a piece about conditional independence</p>
+<h2 id="symbolic-ai">Symbolic AI</h2>
+<p>I have misgivings about the project of symbolic AI. This is an attempt to convey them succinctly.</p>
+<p>First, let me try to state what I think a (modern) symbolic AI perspective looks like, with examples from language and vision in mind.</p>
+<p>Let’s say that <span class="math inline">\(I\)</span> (short for <em>input</em>) is an acoustic signal corresponding to a natural language polar question (like “Were there sharks in the ocean before there were trees on land?”), and <span class="math inline">\(O\)</span> (short for <em>output</em>) is a boolean choice between “Yes” and “No”. Our scientific goal is in characterizing the mapping from <span class="math inline">\(I\)</span> to <span class="math inline">\(O\)</span>, which describes how humans are able to answer a huge variety of such questions, previously unheard. Our engineering goal is to replicate this ability in a computer.</p>
+<p>(I chose these <span class="math inline">\(I\)</span> and <span class="math inline">\(O\)</span> for the sake of a concrete example, but if you are more abstractly inclined, imagine <span class="math inline">\(I\)</span> as all sensory data received by an agent over all time until the present, and <span class="math inline">\(O\)</span> as all future actions.)</p>
+<p>In probabilistic terms, such an agent is characterized by a joint distribution <span class="math inline">\(p(I, O)\)</span>. (It might look more familiar to talk about a conditional <span class="math inline">\(p(O|I)\)</span> or a prior <span class="math inline">\(p(I)\)</span>, but both can be obtained from <span class="math inline">\(p(I,O)\)</span>).</p>
+<p>There’s a whole range of distributions of the form <span class="math inline">\(p(I,O)\)</span>, each corresponding to a different possible model of human question answering behavior. The goal is to specify the one that adequately describes human behavior. (Note, in the spirit of Marr’s levels of explanation, that it’s a separate task to work out how an agent would actually approximate <span class="math inline">\(p(O|I)\)</span> or how that approximate inference algorithm is instantiated in the brain.)</p>
+<p>More graphically, we write <span class="math inline">\(p(I,O)\)</span> as</p>
+<div class="mermaid">
+
+graph LR
+
+I((Input: Acoustic Signal)) --- O((Output : Yes/No))
+
+</div>
+<p>The diagram above denotes a <em>Markov random field</em> (MRF), which is a probability distribution specified by</p>
+<p><span class="math display">\[ p(i,o) \propto f(i,o) \]</span></p>
+<p>where <span class="math inline">\(f(i,o)\)</span> is some function of <span class="math inline">\(i \in I, o \in O\)</span> that returns a real number.</p>
+<p>Symbolic AI (here I’m thinking of Chomsky, for example) doesn’t (in my understanding) dispute the existence of <span class="math inline">\(p(i,o)\)</span> so defined, but rather claims that we can further constrain the space of possible distributions <span class="math inline">\(p(i,o)\)</span>. In particular, the distributions that are of interest are of the form:</p>
+<div class="mermaid">
+graph LR
+
+D((Acoustic Signal)) --- B((Syntax)) --- A((Yes/No))
+</div>
+<p>where <code>Syntax</code> is the space of syntactic trees like:</p>
+<pre><code>     /\
+    /  \
+   /    \
+  /     /\
+ /     /  \
+Tim knows Tom</code></pre>
+<p>This MRF corresponds to a distribution</p>
+<p><span class="math display">\[p(i,s,o) \propto f(i,s)f(s,o)\]</span></p>
+<p>and the relevant joint distribution <span class="math inline">\(p(i,o)\)</span> can be recovered by marginalizing out <span class="math inline">\(s\)</span>. That is: <span class="math inline">\(p(i,o) = \int_{s \in S} p(i,s,o)\)</span>.</p>
+<p>In the terminology of probability, we say that we have factorized the model such that <code>Acoustic Signal</code> and <code>Yes/No</code> are <strong>conditionally independent</strong> given <code>Syntax</code> (or equivalently, we say that <code>Syntax</code> is a <strong>sufficient statistic</strong> for <code>Yes/No</code> given <code>Acoustic Signal</code>.)</p>
+<p>What does this factorization assumption imply? The really important thing to note is that not all distributions of the form</p>
+<div class="mermaid">
+
+graph LR
+
+D((Acoustic Signal)) --- A((Yes/No))
+
+</div>
+<p>can be expressed by marginalizing out <code>Syntax</code> from a distribution of the form:</p>
+<div class="mermaid">
+
+graph LR
+
+D((Acoustic Signal)) --- B((Syntax)) --- A((Yes/No))
+
+</div>
+<p>As an example of a distribution which cannot, consider the distribution in which all pairs of acoustic signals with low frequencies in their spectrum and “Yes” have the same probability mass (or probability density). That is <span class="math inline">\(p(signal,  \mathit{Yes}) \propto I[low\_freq(signal)]\)</span>.</p>
+<p>This cannot be expressed in the factored model, because syntax trees throw away acoustic information, so there’s no way of enforcing this relationship between <code>Acoustic Signal</code> and <code>Yes/No</code>.</p>
+<p>Note that this factorization of <span class="math inline">\(p(i,o)\)</span> is not just the claim that <em>some</em> sufficient statistic like <code>Syntax</code> exists; it’s always possible to choose a space <span class="math inline">\(S\)</span> such that</p>
+<div class="mermaid">
+
+graph LR
+
+D((A)) --- B((S)) --- A((B))
+
+</div>
+<p>spans the same space of possible distributions as</p>
+<div class="mermaid">
+
+graph LR
+
+D((A)) --- A((B))
+
+</div>
+<p>e.g. by letting <span class="math inline">\(S\)</span> by the Cartesian product of <code>A</code> and <code>B</code>. Rather, the substantive claim is that <span class="math inline">\(S\)</span> looks a certain way, in this case, that elements of <code>Syntax</code> are trees generated by a particular grammar. It is this that makes the factorization a real substantive claim.</p>
+<p>So <em>the validity of this claim really depends on the nature of the factorizing variables</em>. Indeed, if you look at pushback to the Chomskian picture, in large part it revolves around scepticism that syntactic trees belong in the description of the agent at all.</p>
+<h2 id="generalizing-this-perspective">Generalizing this perspective</h2>
+<p>At any rate, the intuition is that the factorization simplifies the problem by breaking it apart into two simpler questions: how sound and syntax relate, and how syntax and response relate. In other words, we can now put our focus into:</p>
+<div class="mermaid">
+
+graph LR
+
+D((Acoustic Signal)) --- B((Syntax))
+
+</div>
+<p>and</p>
+<div class="mermaid">
+
+graph LR
+
+C((Syntax)) --- A((Yes/No))
+
+</div>
+<p>The next natural step is to factorize each of these. For example:</p>
+<div class="mermaid">
+
+graph LR
+
+D((Acoustic Signal)) --- B((Phonology)) --- A((Syntax))
+
+</div>
+<p>where the phonological representation in <code>Phonology</code> is a sequence of <em>phonemes</em>, constrained by a different set of rules to the syntax.</p>
+<p>This new conditional independence assumption rules out, among others, the distribution in which all pairs of a high pitch acoustic signal and a tree with an adjective have the same probability.</p>
+<p>Another factorization to make is:</p>
+<div class="mermaid">
+
+graph LR
+
+D((Syntax)) --- B((World)) --- A((Yes/No))
+
+</div>
+<p>where <code>World</code> is the state of the world, i.e. the state of the system which produced all the sensory data the agent receives.</p>
+<p>This says that the <code>Yes/No</code> answer depends on the syntax only insofar as the syntax is used to update the agent’s information about the state of the world.</p>
+<p>To give an example of the kinds of unreasonable distributions that the independence assumption rules out, a distribution in which all pairs of <code>Yes</code> and any tree with more than 4 nodes have the same probability, cannot now be defined. Unless, that is, precisely those trees correspond to some special state of the world, and we assume they do not.</p>
+<p>Putting this all together, we have:</p>
+<div class="mermaid">
+
+graph LR
+
+D((Acoustics)) --- B((Phonology)) --- C((Syntax)) --- E((World)) --- A((Yes/No))
+
+</div>
+<p>One more conditional independency that is evident from this graph is between <code>Phonology</code> and <code>World</code> given <code>Syntax</code>.</p>
+<p>This corresponds to a well-known observation, which is that the meaning of a linguistic utterance does not depend on the way it sounds (except via the way that the sound relates to the syntax). For instance, sentences with a similar phonology like “The lion desists” and “The ion exists” may well incur very different belief updates about the state of the world.</p>
+<p>Another example of a similar point is that it is never the case in languages that words that bear a phonological relationship (like rhyming) systematically also bear a semantic relationship (like denoting similar things).</p>
+<p>This lack of a systematic relationship is precisely a statement about independence.</p>
+<p>In particular, it’s a statement about <em>conditional</em> independence. Phonology and semantics are not truly independent - “fly” and “flying” mean similar things, but <strong>conditional</strong> on syntactic (and more specifically what’s called morphological structure), phonology and meaning are independent.</p>
+<h2 id="generalizing-beyond-language">Generalizing beyond language</h2>
+<p>It’s obvious that an answer to a given question might depend on previous questions or statements, so really we want a picture more like:</p>
+<div class="mermaid">
+
+graph LR
+
+D((Acoustic Signal 1)) --- B((Phonology 1)) --- C((Syntax 1)) --- E((World)) --- A((Yes/No))
+
+  
+
+H((Acoustic Signal 2)) --- I((Phonology 2)) --- J((Syntax 2)) --- E((World))
+
+</div>
+<p>where <code>Acoustic Signal 2</code> comes after <code>Acoustic Signal 1</code>. This MRF introduces even more conditional independence assumptions. In particular, <code>World</code> is a sufficient statistic for <code>Acoustic Signal 2</code> given <code>Acoustic Signal 1</code>.</p>
+<p>As a justification of why this might be a reasonable claim, note that an agent should indeed gain information about what a future acoustic signal is from a current one, but probably only in terms of the information about the world it contains.</p>
+<p>For example, if the first sentence is loud, we might expect the next one to be, but only because we infer, for example, that the speaker is angry and we know that this is likely to last until the next utterance.</p>
+<p>We can also incorporate vision into the picture being built up here (and other sensory data), since the answer to the question might depend on something you see, e.g. “what color is the cat on your lap?”</p>
+<div class="mermaid">
+
+graph LR
+
+X((Data)) --- D((Acoustic Signal)) --- B((Phonology)) --- C((Syntax)) --- E((World)) --- A((Yes/No))
+
+  
+
+X --- H((Vision)) --- I((Scene Graph)) --- E((World))
+
+</div>
+<p>Here, <code>Scene Graph</code> is a visual analog of <code>Syntax</code>, a sufficient statistic for visual in the form of a data structure representing the objects in the world.</p>
+<p>Does the conditional independency of <code>Phonology</code> and <code>Scene Graph</code> given <code>World</code> make sense?</p>
+<p>As an example, it rules out distributions in which all pairs of a phonological structure containing a /b/ phoneme, and scene graps containing a chair have the same probability, which seems sensible.</p>
+<p>And it allows distributions in which precisely those phonological structures which correspond to sentences about chairs have higher probability than not of appearing with scene graphs containing chairs.</p>
+<h2 id="is-this-perspective-reasonable">Is this perspective reasonable?</h2>
+<p>A language model (or a related connectionist system that handles acoustic input) can be viewed as a distribution <span class="math inline">\(p(i,o)\)</span>; the standard criticism is that it doesn’t factor in the way that symbolic AI predicts, so that one cannot break ChatGPT into one module that parses a sentence, and another than interprets it, for example.</p>
+<p>The central question then is what the right factorizing variables are. The weakest claim is that there are none except the Cartesian product <span class="math inline">\(I \times O\)</span>. Language models can be
+parametrized, but this is still an extremely weak factorizing assumption.</p>
+<h4 id="why-might-you-expect-that-there-should-be-stronger-factorization">Why might you expect that there should be stronger factorization?</h4>
+<p>If you are in a domain where you <em>know</em> that there is extra structure by design, then this should be taken into account. For example, suppose that the task in question is to answer questions about Mario:</p>
+<p><img src="img" /></p>
+<p>like “is Mario in the air”. Then the input <span class="math inline">\(I\)</span> is a pair of an acoustic signal and an array of pixels. At the very least, the distribution <span class="math inline">\(p(i,o)\)</span> should factorize as
+todo</p>
+<p>This is because we know the generative process behind the pixel array, namely the program (the Mario computer game) that was used to generate it.</p>
+<p>This reasoning is true even if there is uncertainty on the input image: the way an agent should</p>
+<p>the general feeling from the perspective of symbolic AI
+is that the world is analogous to the Mario game: a visual scene can be decomposed into objects with properties like color, shape, mass, etc</p>
+<p>Modern symbolic approaches
+therefore typically try to explicitly include</p>
+<p>But there is <em>no</em> kind of factorization assumption in the model. Or rather, there are intermediate latent variables in the system’s architecture, but they don’t correspond to anything obviously interpretable, like syntactic structure, or a 1st order logic’s representation of world knowledge.</p>
+<p>Is this a bad thing? A good thing? That rather depends on whether you believe those latent variables are part of the true structure of the world. If yes, then something like ChatGPT can only perform well to the extent that it approximates them.</p>
+<p>On the other hand, if you are sceptical about the nature of these latent variables, then their absence in neural AI systems might seem rather like a feature. Of course, being sceptical about things like syntactic structure or sentential meaning is a hard route to go down (see the above examples) and you need to explain why these things <em>appear</em> to be present in cognition.</p>
+<p>Weaker claims should be preferred over stronger ones in the absence of evidence. So what does the evidence for the stronger claims of classical AI and cognitive science look like?</p>
+<p>The first class of arguments are what I would call <em>appeals to poverty of stimulus</em>.</p>
+<p>They go like this: if there were no conditional independencies, the distribution <span class="math inline">\(p(I,O)\)</span> would be unlearnable or, as in the case of neural nets, would require orders of magnitude more data to learn than a human does. (In Chomsky’s words: “By the age of four or five (normal) children have an almost limitless capacity to understand and produce sentences which they have never heard before.”)</p>
+<!-- Here, the response a Quine or a Skinner might make is this:
+
+humans are exposed to an enormous non-stop multimodal stream of data, and what's more, they have the inductive biases of millions of years of evolution. If you think of the training cost of, say GPT3, as playing catch up with evolution, then the comparison to human learning is much less clear cut. -->
+<p>The other set of arguments are what you could call <em>appeals to “duh!”</em>. They go like this: people can identify grammatical structure, visual structure (objects in a scene), and many other symbolic objects that appear in cognition. When someone tells me that my keys are in the kitchen, and I go to the kitchen, it would be bizarre to understand that behavior in terms of the acoustic signal I receive and the motor movements I make. It just seems obvious that these things are <em>there</em> and need to be worked into AI systems.</p>
+<p>While there are ways to respond to both these criticisms, it is futile, of course, to try to give a final word on which side is right.</p>
+  </div>
+  
+</article>
+
+    </main>
+
+    <footer class="site-footer">
+      <p>Contact: reubenharry at gmail dot com</p>
+      <p>Built with <a href="https://jaspervdj.be/hakyll/">Hakyll</a></p>
+    </footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    if (document.querySelector(".mermaid")) {
+      mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+      mermaid.run();
+    }
+  </script>
+  
+</body>
+</html>
