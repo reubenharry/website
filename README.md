@@ -16,7 +16,9 @@ SKIP_DEMOS=1 ./build.sh   # Hakyll only; reuse static/demos/
 # or:
 cabal build
 cabal run site -- rebuild
-cabal run site -- watch   # live preview at http://127.0.0.1:8000
+cabal run site -- watch   # live preview at http://127.0.0.1:8000 (includes drafts)
+INCLUDE_DRAFTS=0 cabal run site -- watch   # preview without drafts
+INCLUDE_DRAFTS=1 cabal run site -- rebuild # one-shot build with drafts
 ```
 
 ### Inline WASM demos
@@ -52,7 +54,7 @@ slug: "optional-url-slug"   # blog only; stuff uses the filename
 ---
 ```
 
-Set `draft: true` to keep a post out of the published site.
+Set `draft: true` to keep a post out of the published site. `cabal run site -- watch` includes drafts; `rebuild` / `./build.sh` do not (override with `INCLUDE_DRAFTS=0|1`).
 
 ## Deploy (Netlify)
 

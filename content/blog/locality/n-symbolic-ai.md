@@ -3,7 +3,7 @@ title: "The siren call of symbolic AI"
 date: 2022-06-22T18:11:57+01:00
 draft: True
 description: "The siren call of symbolic AI"
-series: "The Concept of Mind"
+series: "The Problem with Interpretability"
 seriesOrder: "3"
 ---
 
@@ -36,6 +36,17 @@ seriesOrder: "3"
   });
 
 </script>
+
+
+
+An exemplary case is symbolic AI, the view of artificial intelligence that dominated among Ryle’s contemporaries throughout the sixties and seventies. Symbolic AI can be summed up in the motto: if brains are hardware, then minds are the software. The scientific project this motto implies is to uncover that software, and in so doing, to cleave the mathematical purity of the mind from the happenstance details of our biology.
+
+Software is often compositional, or aims to be. That is, to solve a hard problem, you should reduce it to a collection of simpler ones, which can be solved and composed together. A calculator separates the task of calculating “3+4 + 8” into calculating “3+4=7” and then “15=7 + 8”, for example. This and other similar precepts are at the core of symbolic AI: reproduce a hard thing like thought by breaking it into its natural subparts. Linguistics plays a central role in this vision, knowledge of a language appearing as just the sort of mathematical object which is surely independent of the neurons of a brain. In this picture of the mind, language is compositional too; to understand a  sentence like “Big cats run fast”, you should understand “big cats” and “run fast” separately, before combining the corresponding meanings together .
+
+
+---
+
+
 
 
 This series is about how interpretability research is grounded in the intuitions of symbolic AI, and the category error at its root.  The goal in this section, therefore, is to paint a picture of what these intuitions are.

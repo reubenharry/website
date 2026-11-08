@@ -8,6 +8,7 @@ import           Data.List            (groupBy, intercalate, isPrefixOf, sortOn)
 import           Data.Maybe           (fromMaybe, listToMaybe, mapMaybe)
 import qualified Data.Text            as T
 import           Hakyll
+import           System.Environment   (getArgs, lookupEnv)
 import           System.FilePath      (takeBaseName, (</>))
 import           Text.Pandoc.Definition
 import           Text.Pandoc.Options
@@ -23,8 +24,27 @@ config = defaultConfiguration
     , previewPort          = 8000
     }
 
+-- watch includes drafts by default. Override with INCLUDE_DRAFTS=0|1.
+wantDrafts :: IO Bool
+wantDrafts = do
+    mEnv <- lookupEnv "INCLUDE_DRAFTS"
+    args <- getArgs
+    pure $ case fmap (map toLower) mEnv of
+        Just "0"     -> False
+        Just "false" -> False
+        Just "no"    -> False
+        Just "1"     -> True
+        Just "true"  -> True
+        Just "yes"   -> True
+        _            -> "watch" `elem` args
+
 main :: IO ()
-main = hakyllWith config $ do
+main = do
+    includeDrafts <- wantDrafts
+    hakyllWith config (siteRules includeDrafts)
+
+siteRules :: Bool -> Rules ()
+siteRules includeDrafts = do
     match "css/*" $ do
         route   idRoute
         compile compressCssCompiler
@@ -50,14 +70,14 @@ main = hakyllWith config $ do
             >>= loadAndApplyTemplate "templates/default.html" defaultContext
             >>= relativizeUrls
 
-    -- Blog posts. draft: true keeps a post off the site, including
-    -- series chapters, until that flag is turned off.
-    matchMetadata blogPattern (not . isDraftMeta) $ do
+    -- Blog posts. draft: true keeps a post off the published site, including
+    -- series chapters, until that flag is turned off (unless previewing drafts).
+    matchMetadata blogPattern (includeMeta includeDrafts) $ do
         route blogRoute
         compile compilePost
 
-    -- Stuff posts (published only; skip section index)
-    matchMetadata stuffPattern (not . isDraftMeta) $ do
+    -- Stuff posts (skip section index)
+    matchMetadata stuffPattern (includeMeta includeDrafts) $ do
         route stuffRoute
         compile $ pandocCompiler'
             >>= loadAndApplyTemplate "templates/post.html"    postCtx
@@ -68,7 +88,9 @@ main = hakyllWith config $ do
     create ["blog/index.html"] $ do
         route idRoute
         compile $ do
-            posts <- recentFirst =<< filterM isPublished =<< loadAll blogPattern
+            posts <- recentFirst
+                 =<< filterM (isIncluded includeDrafts)
+                 =<< loadAll blogPattern
             seriesItems <- mapM makeItem =<< loadSeriesGroups
             let hasSeries = if null seriesItems
                     then mempty
@@ -97,12 +119,12 @@ main = hakyllWith config $ do
                 >>= loadAndApplyTemplate "templates/default.html" ctx
                 >>= relativizeUrls
 
-    -- Atom feed
+    -- Atom feed (published posts only, even when previewing drafts)
     create ["atom.xml"] $ do
         route idRoute
         compile $ do
             posts <- fmap (take 20) . recentFirst
-                 =<< filterM isPublished
+                 =<< filterM (isIncluded False)
                  =<< loadAll blogPattern
             let feedCtx = postCtx <> bodyField "description"
             renderAtom feedConfiguration feedCtx posts
@@ -187,10 +209,13 @@ isDraftMeta meta =
         Just s  -> map toLower s `elem` ["true", "yes", "1"]
         Nothing -> False
 
-isPublished :: Item a -> Compiler Bool
-isPublished item = do
+includeMeta :: Bool -> Metadata -> Bool
+includeMeta includeDrafts meta = includeDrafts || not (isDraftMeta meta)
+
+isIncluded :: Bool -> Item a -> Compiler Bool
+isIncluded includeDrafts item = do
     meta <- getMetadata (itemIdentifier item)
-    pure (not (isDraftMeta meta))
+    pure (includeMeta includeDrafts meta)
 
 compilePost :: Compiler (Item String)
 compilePost =
