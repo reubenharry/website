@@ -5,6 +5,17 @@ date: 2026-10-11T21:05:00-04:00
 draft: true
 ---
 
+the joy of learning physics is of the blind men and elephant variety. That is, 
+    piecing together 
+    from different perspectives. This experience was ubiquitous in learning. Mean field theory, for example, is motivated
+        self consistent. But it is also simply an instance of variational inference with a product family of distributions. Marrying these perspectives takes careful thought.
+        For a grander
+            mass in condensed matter often means the spectral gap of
+        In classical physics, it means the metric
+        Understanding quantum field theory (I don't) requires understanding how these are the same thing
+
+don't explain the subject in the order it was discovered: e.g. quantum mechanics. or: derivation with a clever trick. tricks are useless, because they cannot be replicated.
+
 differential forms for heat and work
 mean field in the physics language vs variational inference
     difficult not because,

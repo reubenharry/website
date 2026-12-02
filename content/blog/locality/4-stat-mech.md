@@ -5,7 +5,10 @@ date: 2026-09-21T17:00:00-04:00
 draft: true
 description: "What is statistical mechanics?"
 series: "The Problem with Interpretability"
-seriesOrder: "3"
+seriesOrder: "4"
+
+the interesting point with stat mech is that a high level or emergent theory comes from the observer's incomplete knowledge or limited computational power. the world doesn't naturally chunk
+
 ---
 
 So what is the world made of? The upshot of the previous installments in this series of articles is that it's all very well to say that cognition is about learning representations, but much harder to formalize the structure of the world as humans perceive it. In the language of [the previous articles in this series](todo), the issue at stake is the relationship between the scientific image (the world in physical terms) and the manifest image (the world described in terms of human concepts).

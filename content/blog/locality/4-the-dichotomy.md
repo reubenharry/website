@@ -8,6 +8,44 @@ series: "The Problem with Interpretability"
 seriesOrder: "4"
 ---
 
+plan:
+pope making essentialist statement that befits religious world view
+similar search for essentialist characterization of intelligence in scientific community
+attempts to characterize what AI lacks:
+- blurry jpeg
+- convex hull
+or: maths and translation are not interesting
+or has:
+- magic singularity (yudkowsky)
+- hidden structure
+attempts to affix a technical idea to this intuition that something is lacking
+meditation on quietism: where does this essentialist intuition come from?
+
+
+
+    
+
+
+
+also: physical objects "not really touching": good quadrant example, re. connection to effective theories
+
+
+key: by essentialist property of intelligence, we mean a syntactic property, like what we search for for diff or color, etc
+
+we need: essentialism and locality: by an essentialist view of X, we mean a world state where X is a variable
+
+quietism in action
+the point is not just to look at how people were wrong, but what the mistake teaches you about how people think
+ok ok,but concretely where are we going with this. what does it set up? 
+the blocker is: confusion about essentialism for intelligence
+
+data baciward looking, creativity forward looking: differenece of type. pope's statement is realsetting for descartes
+
+
+
+what is essentialism: gta thinking
+essentialism about intelligence
+
 searches for the thing AI can't do: lacks essence -> must lack behavior
 
 penrose and search for physics of consciousness
@@ -15,15 +53,99 @@ penrose and search for physics of consciousness
     put up front, and more subtle ones later, like:
         Talking about the spark of humanity sounds a-scientific, but while scientists don't use this language, they are drawn like moths to the flame of this essentialist intuition.
 
+the special property: poverty of stimulus. or: people try to find a phenomenon to attach to this intuition of specialness
+
 > When we say we are a pile of atoms, we do not mean we are merely a pile of atoms, because a pile of atoms which is not repeated from one to the other might well have the possibilities which you see before you in the mirror.
 Feynman
 
-## The Cartesian intuition in modern AI: symptoms of the error
+
+	taken collectively, these arguments point to a reluctance to 
+		dualism in: doesn't generalize quick enough: too much data
+
+
+
+the thrust of these arguments rely on an implication from behavior to the physical substrate, that 
+
+layout:
+    - the blurry image: not B: because does not achieve the task
+    - not B because the task does not require intelligence
+    - A: quantum
+    - A: software: draping a concept 
+lacking physical property: material, or not cond indep
+
+interesting to try to understand intutions
+
+## The Cartesian intuition in modern AI, or: essentialism about intelligence
 
 > "There is an ontological difference, even before an aesthetic one, between art and what a machine can generate through statistical calculation based on millions of images created by others. Algorithms lack the spark of humanity.
 - The Pope
 
-<!-- The discourse around deep learning leans on a dichotomy between  *mere* pattern matching and *true* intelligence. -->
+Ryle's critique of conventional thinking about cognition is that it takes an essentialist view of intelligence from religion and drapes it in the scientific language of the time. This is how he sees Descartes' dualism (Catholic theology posing as Galilean science) and, in the 20th century, to use the language of computer science to describe the mind.
+
+ That essentialism is fittingly expresses in the Pope's conviction that the output of AI lacks an essential quality, which he refers to as the spark of humanity. Discourse about AI, both by detractors and proponents of deep learning, is varied 
+ or:
+    Criticism of AI is varied, but broadly united by a sense that deep learning systems lack in their behavior, and correspondingly in their design, the essential property of intelligence. 
+or:
+    get the sense that its detractors feel strongly that it lacks an essential quality and are trying to pin down what it is. 
+or:
+    criticisms of deep learning variously propose different candidates for the property that AI lacks. 
+or:
+    share
+    though they differ in whether they think AI possesses that quality, and what precisely it is.
+    For example, when Ted Chiang describes generative AI as a blurry JPEG of the internet, he is trying to gesture at the idea that it is merely averaging training data, by contrast to truly creating (the proposed essential property). A very similar opinion is implied by the framing of AI for maths as exploring the "convex hull" of human mathematics, which in turn is just one variation on the theme that generative AI is in some sense only working "within distribution".
+    Again, this idea of true creativity as being able to break out of the distribution of the data is an attempt to characterize the essential property that an intelligent system possesses. (Whether this idea has any technical merit is a discussion for later) 
+
+    also: "current models with couple of trillions of parameters have exhausted all human knowledge already"
+    also: mere search: creativity as thing that is not just search
+
+    also: lacks compositionality: essential property, connection to realworld, etc 
+
+    A second way to repudiate the apparent promise of modern AI, when the performance at tasks like theorem proving or translation is obvious, is to question whether these tasks are indicative of intelligence:
+
+    > "The recent progress in AI maths I think has made it a lot more obvious and visible what maths is at its core: The study of interesting patterns that emerge from the consistent application of simple rules." - https://news.ycombinator.com/item?id=50578358
+
+    > > "What is happening in math is remarkable. At the end, it all just seems to be computation. It requires so little math, but a huge amount of (semiconductor) engineering to support it."
+    https://x.com/ainvvy/status/2108038171900670378
+
+    >
+
+    Here too, the premise is that there is an essential 
+        which, in the case of these tasks, is not required.
+
+    These are detractors of deep learning, but the essentialist hunch is equally present in the proponents, who are trying to characterize the essential property of intelligence that AI in fact *has*. 
+    
+        the idea, alluded to by concepts like the singularity or the onset of AGI, that there is an essential property of true intelligence that will be suddenly switched on 
+    
+
+
+ 
+ betrays a similar essentialism
+    Before reflecting on whether this is a mistake, I want to survey
+
+First the detractors. Here, the goal is to characterize the thing that AI output, as well as the architecture of the systems, lacks.
+
+various attempts, but they share something: essentialism
+
+For example,
+Ted Chiang
+variations of
+    try to find a characterization of the behavioral property that is lacking, and tends to cluster around, variously:
+        a lack of creativity
+        convex hull, copy pasting
+        arguments about copyright
+    
+In some cases, it is impossible to deny that AI is good at the task in question, so that the sceptical view centers on critiquing the task. The [stochastic parrots paper](), for instance, says that to the extent that LLMs are good at translation, it implies that translation has nothing to do with meaning. 
+
+
+
+
+
+
+
+
+
+
+
 It is a well worn opinion that true intelligence, however construed, requires something more than next token prediction (or more generally, statistical learning from data):
 
 > "A bare-bones LLM doesn’t “really” know anything because all it does, at a fundamental level, is sequence prediction."
@@ -32,6 +154,7 @@ cite
 
 The LLM *appears* to know, is the opinion proferred here, but more careful inspection reveals otherwise. Much as margarine merely appears to be better, but lacks the essential ingredient, a language model convincingly simulates knowledge.
 
+move:
 One gets the sense of a Cartesian way of thinking in some of these opinions. If Descartes' premise is that intelligence implies a special mechanism, what is on display here is the contrapositive: the manifest absence of that spark implies an absence of intelligence. Statements of this variety were especially ubiquitous in thought pieces around the emergence of ChatGPT:
 
 > ``gentle reminder: all large language models are good at is predict the next word in a sequence based on previous words they've seen. that's all. there's no understanding of meaning whatsoever
@@ -39,8 +162,7 @@ One gets the sense of a Cartesian way of thinking in some of these opinions. If 
 
 Intelligence and prediction are incompatible, is the view. Sometimes the conclusion extends further: if AI can do it, the task can't really require intelligence:
 
-> "What is happening in math is remarkable. At the end, it all just seems to be computation. It requires so little math, but a huge amount of (semiconductor) engineering to support it."
-    https://x.com/ainvvy/status/2108038171900670378
+
 
 Words like "just" or "mere" carry the brunt of these arguments, implying that there is something more that *could* have been there, some kind of *true* intelligence, but as it happens, is not.
    
@@ -91,20 +213,6 @@ Just like the AI sceptics, Yudkowsky believes that it makes sense to talk of the
 
 You might get the impression that these relentless, confident opinions about "true" intelligence, dressed in technical language about convex hulls and data distributions, are really manifestations of a singularly persistent intuition about essences.  Why is this belief in a special "true creativity" or its neural correlate so appealing, so relentlessly intuitive? In the spirit of Ryle, it is instructive to revisit some of the other examples of Cartesian thinking. Here are three:
 
-Some time after Descartes, but still before Ryle, 19th century biologists were concerned with the distinction between inert matter and living things. A tension was perceived between the increasingly physical account of biology (cells and chemical processes, and so on), and the specialness of living things.  Matter (sand through our hands, splashing water, falling paperclips) is plodding, inert, and to the degree that it is responsive, only in predictable ways, like a rubber band or a spring. How could that, the argument goes, give rise to the fluid, unpredictable, perceiving, thinking, devious behavior of living things? There also had to be an élan vital, a spark of life.
-
-In folklore and religion, this premise is taken at face value. The Golem of Prague, a creature made of clay, is brought to life with the inscription of a word onto its forehead. "Truth" is that word in one version of the story. In Hebrew it has the convenient property that with the first letter removed it goes from אמת to מת, "truth" to "death", and the Golem becomes clay once again. There is an essential property, crisp and clear, that separates living and not living thing.
-
-Again, both the direct and contrapositive implications can be taken. For the former, the result is an attempt to find the élan vital, by searching through the biology of the body. For the latter, the conclusion would be that animals are not *really* alive. Again, note that this implies that there could be "true" life, but that this is not it.
-
-The next example is the problem of free will and determinism. The typical intuition that concerns people is that the fact of human agency in determining how to act (free will) appears to imply some sort of freedom is needed in the laws of physics - some kind of randomness. Again, the direct implication is that we 
-    should search for some physical correlate of free will, maybe a quantum phenomenon that is non-deterministic. The contrapositive is to conclude, from the determinism of physics, that humans don't have *true* free will, merely a facsimile. (Such a thing *could* exist, but as a matter of fact, it doesn't.)
-
-The final example is this tweet from the Twitter account of Canada:
-
-> Did you know that the symbolic #BlueJay isn't really blue...In fact, we see them as blue due to the way light reflects off of the inside of their wings! Despite the optical illusion, these birds are beautiful and are part of the logo for our #Toronto
-
-"Really" is again the clue here that a dichotomy is at play. Bluejays have apparent blueness, the tweet claims, but on inspection, the true correlate of blueness is lacking, and so, following the contrapositive, bluejays are not *really* blue. They merely *appear* to be blue.
 
 # The manifest image
 

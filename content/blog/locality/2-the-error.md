@@ -5,8 +5,12 @@ date: 2026-09-21T17:00:00-04:00
 draft: true
 description: "The Problem with Interpretability"
 series: "The Problem with Interpretability"
-seriesOrder: "1"
+seriesOrder: "2"
 ---
+
+probably essentialism should go here: vitalism, free will, ...
+
+probably the dichotomy stuff should also go here, seems appropriate!
 
 # 
 
@@ -66,9 +70,26 @@ What Ryle is interested in isn’t Descartes per se, but rather in showing that 
 And arguing about the specific nature of that software is like debating whether the average taxpayer does or does not live in Cincinnati. 
     In other words, believing that a machine that predicts the next token cannot think is exactly the same intuition as that a body composed only of atoms cannot be alive or conscious.  -->
 
+    quietism as approaching a problem by defusing, then vitalism and free will, examples...the real target of Ryle's quietism is *essentialism* in all its apparitions.
 This kind of approach, of forensically dissecting a conceptual confusion in order to defuse an apparent problem, is sometimes referred to as quietism. While I resonate with the quietism of Ryle (and Quine and Dennett, among others), it is unsatisfying in a few ways. First, it is pretty vague; it would be nice to describe the category error Ryle is gesturing at in more precise terms. Second, while it has an opinion about what cognition is not, it doesn't really say what it is. There is clearly a lot to say about the symbolic structure of language, perception and reasoning, but what exactly?
 
 The goal of what follows is to bring Ryle's quietist perspective up to date, by showing how it plays out in the context of modern AI, and by connecting it to the mathematical language of probability theory.
+
+    Some time after Descartes, but still before Ryle, 19th century biologists were concerned with the distinction between inert matter and living things. A tension was perceived between the increasingly physical account of biology (cells and chemical processes, and so on), and the specialness of living things.  Matter (sand through our hands, splashing water, falling paperclips) is plodding, inert, and to the degree that it is responsive, only in predictable ways, like a rubber band or a spring. How could that, the argument goes, give rise to the fluid, unpredictable, perceiving, thinking, devious behavior of living things? There also had to be an élan vital, a spark of life.
+
+    In folklore and religion, this premise is taken at face value. The Golem of Prague, a creature made of clay, is brought to life with the inscription of a word onto its forehead. "Truth" is that word in one version of the story. In Hebrew it has the convenient property that with the first letter removed it goes from אמת to מת, "truth" to "death", and the Golem becomes clay once again. There is an essential property, crisp and clear, that separates living and not living thing.
+
+    Again, both the direct and contrapositive implications can be taken. For the former, the result is an attempt to find the élan vital, by searching through the biology of the body. For the latter, the conclusion would be that animals are not *really* alive. Again, note that this implies that there could be "true" life, but that this is not it.
+
+    The next example is the problem of free will and determinism. The typical intuition that concerns people is that the fact of human agency in determining how to act (free will) appears to imply some sort of freedom is needed in the laws of physics - some kind of randomness. Again, the direct implication is that we 
+        should search for some physical correlate of free will, maybe a quantum phenomenon that is non-deterministic. The contrapositive is to conclude, from the determinism of physics, that humans don't have *true* free will, merely a facsimile. (Such a thing *could* exist, but as a matter of fact, it doesn't.)
+
+    The final example is this tweet from the Twitter account of Canada:
+
+    > Did you know that the symbolic #BlueJay isn't really blue...In fact, we see them as blue due to the way light reflects off of the inside of their wings! Despite the optical illusion, these birds are beautiful and are part of the logo for our #Toronto
+
+    "Really" is again the clue here that a dichotomy is at play. Bluejays have apparent blueness, the tweet claims, but on inspection, the true correlate of blueness is lacking, and so, following the contrapositive, bluejays are not *really* blue. They merely *appear* to be blue.
+
 
 
 

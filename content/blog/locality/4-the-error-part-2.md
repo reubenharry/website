@@ -5,7 +5,7 @@ date: 2026-09-28T12:00:00-04:00
 draft: true
 description: "The mind projection fallacy"
 series: "The Problem with Interpretability"
-seriesOrder: "2"
+seriesOrder: "4"
 ---
 
 issues:
@@ -80,23 +80,12 @@ the argument
 
     The manifest image is not "out there in the world". 
 
-
-> "The world...\
-> is made of land, sky, bushes, sparrows,\
-> ships, waves, rivers, cities,\
-> large and small, fairs, radishes,\
-> all kinds of hammers, paper, saws,\
-> streets, rooms" - thus he continued counting\
-> and counting - "valleys, plains mountains,\
->hills" - and while the doctor and nurse\
-> were bent over him in the hospital\
->still his lips were moving\
->and counting -- "cauldrons, spoons, books,\
->drawers, jars" -- and the last words\
->which he uttered were: "thumbtacks, buttons"
-- Natan Alterman
+--
 
 # The Mind Projection Fallacy
+
+
+
 
 Althought primarily a physicist, whose advisor was Oppenheimer, Edwin Jaynes' legacy is in large part as a Bayesian statistician. His tome "Probability Theory: The Logic of Science", posthumously published, does what it says on the tin and presents a vision for how probability theory is the right tool for handling the incomplete information that science inevitably involves.
 
@@ -112,8 +101,9 @@ For Jaynes, conceiving of probabilities are things in the world is the result of
 
 In the same way, to say that it is equally probable that a coin lands heads or tails is a statement both about the coin and also your knowledge; you really mean that the sorts of information you have to hand, like watching the toss, have no influence on your belief about the outcome. In viewing randomness as a property of the coin, not the person modeling the coin, you have "projected" a property of your mind into the world. 
 
-The mind projection fallacy is a [category error](). Much as the average taxpayer is not a specific person, a stochastic process is not a special kind of process. In the spirit of Ryle's hunch that our thinking about cognition is mired in a category error, the goal here is to explore how the mind projection fallacy crops up in thinking about cognition.
+The mind projection fallacy is a category error, [in Ryle's sense](). Much as the average taxpayer is not a specific person, a stochastic process is not a special kind of process. In the spirit of Ryle's hunch that our thinking about cognition is mired in a category error, the goal here is to explore how the mind projection fallacy crops up in thinking about cognition.
 
+# 
 
 <!-- Mind projection is an example of Ryle's category error -->
 
@@ -132,12 +122,9 @@ The mind projection fallacy is a [category error](). Much as the average taxpaye
 
 It isn't a surprise that neural nets are so vexing to so many people, and inspire so many attempts at interpretation. The whole approach, tracing back to connectionism and behaviorism, eschews the abstractions that populate our intuitive description of the mind. 
 
-In a physical sense, the world might be made of atoms or fields, and people are physical objects in the world, and the input and output are physical signals (photons on the retina, vibrations in the inner ear, electrical impulses to muscles). But this is not the world in which humans operate. When I look for my keys, it seems obvious that an adequate description of what I am doing must involve a description of the world consisting of physical objects (not least the keys themselves), events (I took a taxi yesterday - could I have left them there?), and other agents (Did my wife take them? Would she do that?).
 
 All sorts of other abstractions inhabit the world, like the plot of Harry Potter, the history of Poland, and the meaning of 
     saudaje
-
-Philosopher Wilfrid Sellars coins the term "manifest image" to describe this view of the world, by contrast to the "scientific image" - that is, bare physical description. Going forward I'll adopt those terms[^1]. 
 
 At the root of any attempt to understand the mind, or to understand a neural net, is the question of how the manifest image and scientific image relate. 
 
@@ -148,98 +135,6 @@ The challenge, in making the Bayesian approach to cognition (or any symbolic app
 To see what I mean by this, it is instructive to consider the example of playing a computer game, a setting where we can be precise about the manifest and scientific image. Below is a screenshot from Neverwinter Nights, which I liked playing as a kid.
 
 ![Neverwinter Nights](images/neverwinter-nights.png)
-
-My input is the pixels on the screen, and my output is the key presses I make. The state of the world in the game looks something like this: 
-
-```json
-{
-    "objects": [
-        {
-            "type": "table",
-            "color": "brown"
-            "position": [10, 10]
-        },
-    "goblin": {
-        "position": [8, 11],
-        "type": "agent",
-        "velocity": [0, 0],
-        "health": 100,
-        "inventory": ["mushroom", "star"],
-        "power": "small",
-        "jump": true,
-        "facing": "right",
-    },
-    "player": {
-        "position": [10, 11],
-        "type": "agent",
-        "velocity": [0, 0],
-        "health": 100,
-        "inventory": ["mushroom", "star"],
-        "skills": ["sword", "shield"],
-        "level": ...
-    ...
-    }
-    ]
-    "events": [
-        {
-            "type": "goblin_attack",
-            "target": "player",
-            "damage": 10,
-        }
-    ]
-
-}
-```
-
-Obviously this is a bit impressionistic. What is important is that a state like this does exist, by construction: the program that simulates the game world is defined in terms of such a description.
-
-This "JSON" description of the world, the analogue of the manifest image, is also the fundamental description of the world. That is, it is also the scientific image.
-    In Mario, the relationship between the manifest image and the scientific image is simple: they are the same. That is, the complete description of the state of the world is the manifest image.
-        can change the color or position by changing the JSON object
-
-As such, if you are trying to define an agent that plays the game as well as possible, it is unavoidable that they must infer this state from the pixels, and reason in terms of it. To put it another way, any description of a successful player factorizes into a function which obtains a belief about the state from the pixels, and a second function which uses that belief about the state to take actions.
-
-
-## The RPG World View
-
-Historically speaking, the research program of symbolic AI has taken the view that the manifest image works much the same as this computer game, if more complex. So, when I walk around Washington Square Park, and see 
-
-![Washington Square Park](images/washington-square-park.png)
-
-the underlying state of the world is described by a "JSON" object like:
-
-```json
-{
-    "objects": [
-        {
-            "type": "fountain",
-            "color": "white"
-            "height": {10, "units": cm}
-        },
-        {
-            "type": "tree",
-            "color": "green"
-            "height": {10, units: cm}
-            "position": [10, 10]
-        },
-    "events": [
-        {
-            "type": "jazz music",
-            "position": [10, 10],
-            "velocity": [0, 1],
-            "cause":...
-        }
-    ]
-    ]
-    ...
-}
-```
-
-Perception, from this perspective, is the act of extracting something like this information from raw sensory data.
-
-More recent incarnations of this vision
-
-import bayesian below
 
 Curiously, this Bayesian view of cognition was inspired by Jaynes, who understood that IMPORT
 But Jaynes' wariness of the mind projection fallacy has not

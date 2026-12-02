@@ -8,17 +8,83 @@ series: "The Problem with Interpretability"
 seriesOrder: "0"
 ---
 
-for intro:
-    Interpretability research is about uncovering the structure in neural networks, that is, how it represents concepts, and the algorithms with which it manipulates them. The premise, that there is such a thing to be uncovered, is undoubtedly true in many idealized settings with formally specifiable tasks, like modular arithmetic, or RL learning of a computer game. Since the nature of this structure is clear, and the sort of algorithms needed is perform well are known, the central problem is to understand how it gets learned and represented in the parameters of a neural net.
+confusion:
+    let's get the model right.
+    model 1 is: brain - mind - behavior
+    model 2 is: i/o description of brain: regress to find model (see the bird model)
+    model 3 is: mind's model of world has conditional indeps: acoustics - syntax - meaning
 
-    It is often taken for granted that structure in the real world is equally amenable to specification, so that the core challenge is the same. But characterizing the structure of the world is a much more nebulous enterprise. Not only are things like the plot of the book or the meaning of a sentence slippery, but even conceptual categories like rain, Paddington bear and life, as well as physical objects and events are suspiciously hard to formalize.
+    this piece should go near the start
+    DO: imports
+> what are things made of
+what is ai about? syntax semantics difference, illustrated by xkcd
+ai is about the manifest image
+operationalizes a philosophical problem
+traditional assumption is that manifest image (high level) is built hierarchically from the scientific image. for example, the definition of a bird
+the main reference point is computer science and mathematics, where complex abstractions are built from simple parts, in stages. 
+    for example, grand theft auto driving: description of the world, built from parts
+indeed, this conception of the world is realized in computer games
+scepticism: ryle...
 
-    The goal of this series of essays is to argue that our assumptions about the structure in the world being represented in a neural net is the product of a kind of category error, that confuses structure of models with structure of the world. The literalism about structure which arises from this confusion, which doomed symbolic AI, is being resurrected in contemporary interpretability research.
+    Locality. This XKCD illustrates a point that anyone who worked on AI for a while appreciates: there are tasks that are local, in the sense of being 
+        and tasks that are more global in nature. In natural language processing in the 2010s, the distinction was always apparent, it being the frontier that pushed back by deep learning. For instance, to take an English sentence and work out the tense of the verb amounts to a dictionary look up
+        
+        . The sentiment of the sentence, on the other hand, motivated by the need to automaticaly assess product reviews, defies a simple procedure. 
+            tense, or pitch 
+            but speed of speech? sentiment?
+
+        How can this distinction between local and global information be characterized more precisely? cond indep
+
+        Humans are 
+
+        or: global properties are properties of the agent's belief
 
 
 
 
-todo: essay on structure. start with geb quote about leaky levels. formalize with cond indep. leakiness is failure of cond indep
+
+reference vs sense
+form vs content
+extension vs intension
+syntax vs semantics
+scientific image vs manifest image
+real vs virtual
+analog vs digital
+local vs global
+low level vs high level
+
+
+clarity:
+    what people think is the physical description is an effective description. so e.g. when people talk about physical objects touching, this only makes sense on the level of the effective description (so saying that they're not really touching doesn't make sense). Similarly, statements about the soul or the mind only make sense on the level of the effective description; there is no essential property in the physical description
+
+stat mech of nn vs stat mech of data
+
+Effective theories and ocassional sailors
+post stating that effective theories are important in physics and then distilling the essence
+the core technical idea of an effective theory is to marginalize out a variable and absorb the effect into a term in the world:
+    blurring the world and the model
+occasional sailors
+    effective theories and rg abstractly:
+        x | theta -> f(x) | theta' : so two ways of writing distribution:
+            p(x,y|theta)dy or p(x | theta')
+
+"In interpretability research, the term ‘feature’ is used in two related ways: as a ground-truth
+property of a data distribution that a model can learn, and of the model component (e.g., activation) that represents
+that property."
+
+Papers about interpretability all go the same way. They start with a reflection on the abudance of structure in data, and how we need to understand how neural nets learn it. They then make idealized 
+
+input - belief - structured action - output: systematicity is on latents
+
+"This property is crucial for the last two RG outputs we discussed in the last section: i) the identification of effective
+features that contribute most to a safety-relevant observable and ii) the empirical or theoretical bounds on how much
+neglected, fine-grained fluctuations can impact that observable. We refer to this last point as hierarchical conditional
+independence, a Markov-like property of an RG flow that preserves the hierarchy of effective theories along some scale.
+This means that the effective theories, and the interactions they describe, can really be treated as independent since
+coarse variables at a given scale act as sufficient summary statistics for finer variables at the next, more microscopic
+scale16. Physicists often impose this requirement by ensuring that RG schemes preserve locality across scales, which
+puts quantitative bounds on short-range fluctuations generating anomalous large-scale behavior."
+
 
 topics to cover:
     rg group is mind projection: hierarchical model: first choose hamiltonian, then distribution over state
@@ -108,6 +174,8 @@ In physics, the adjective "effective" is used in the same way. An effective theo
 type error 
 John Smith is also continuized: the quadrant
 
+elsewhere:
+Interpretability is a big topic in AI research these days, but people have been framing their research around "opening the black box" of a neural net since the early days of deep learning. The promise of the enterprise is to "decompile" the behemoth that is a neural net, to find the algorithms that it is "really" running under the hood, and so to make its behavior predictable and controllable.
 
 
 --
@@ -116,14 +184,43 @@ In January 2024, the official Canada Twitter account tweeted one of my favorite 
 
 > Did you know that the symbolic #BlueJay isn't really blue...In fact, we see them as blue due to the way light reflects off of the inside of their wings! Despite the optical illusion, these birds are beautiful and are part of the logo for our #Toronto
 
-This series of essays presents a sceptical take on interpretability research. In a sense, the goal is to convince you that the confusion exhibited in this tweet is exactly what is behind our stubborn committment to symbolic thinking about cognition, and more recently, interpretability research.
+The premise of this series of essays is that there is a category error in the way we think about AI interpretability that is not unlike the confusion displayed in this tweet.
 
-elsewhere:
-Interpretability is a big topic in AI research these days, but people have been framing their research around "opening the black box" of a neural net since the early days of deep learning. The promise of the enterprise is to "decompile" the behemoth that is a neural net, to find the algorithms that it is "really" running under the hood, and so to make its behavior predictable and controllable.
+Interpretability research is about uncovering the structure in neural networks, that is, how it represents concepts, and the algorithms with which it manipulates them. The premise, that there is such a thing to be uncovered, is undoubtedly true in many idealized settings with formally specifiable tasks, like modular arithmetic, or playing a computer game. Since the nature of this structure is clear, the central problem is to understand how it gets learned and represented in the parameters of a neural net.
+
+It is often taken for granted that structure in the real world is equally amenable to specification, so that the core challenge is the same. But characterizing the structure of the world is a much more nebulous enterprise. Not only are things like the plot of the book or the meaning of a sentence slippery, but even conceptual categories like rain, Paddington bear and life, as well as physical objects and events are counterintuitively hard to make precise.
+
+I wrote a piece for Noema about [the 20th thinkers associated with this kind of scepticism]() a few years ago; the goal here is to approach the topic in a format more tolerant to technical detail. In particular, I want to write about the role conditional independence, effective theories, and statistical mechanics play in the story. As these topics suggest, I think statistical physics (rather than software engineering) is a good place to look for intuitions about cognition. Emergence, for example, is a key concept in condensed matter theory, where it is understood not just conceptually, but in very precise, quantitative terms.
+
+    In its efforts to decompile the rules, knowledge and algorithms inside a neural net, interpretability research is, to its detriment, a refuge for symbolic thinking about cognition. And the problem with the symbolic mindset is that it confuses what is out in the world with what is in our model.
+
+Contents:
+
+1. [Gilbert Ryle, the average taxpayer and the Big Mistake of a Special Kind](/1-the-error.md)
+2. [Edwin Jaynes, the Bayesian mind, and the mind projection fallacy](/2-the-error-part-2.md)
+3. [Statistical mechanics, entropy, and the manifest image](/4-stat-mech.md)
+4. [The Cartesian intuition, essentialism and false dichotomies](/3-the-dichotomy.md)
+5. [Interpretability, its successes and the hard question](/4-problem.md)
+6. [The route to an answer](/5-solution.md)
+
+
+<!-- This series of essays presents a sceptical take on interpretability research. In a sense, the goal is to convince you that the confusion exhibited in this tweet is exactly what is behind our stubborn committment to symbolic thinking about cognition, and more recently, interpretability research. -->
+
+<!-- The goal of this series of essays is to get to the root of why this structure is at once so obviously present and also so hard to pin down.
+
+argue that our intuitions about what structure must be represented in a neural net is the product of a kind of category error, that confuses objects in the world with objects in a model. The consequence of this category error is the kind of literal approach to symbolic structure that doomed the symbolic AI research program, and is now being resurrected in contemporary interpretability research. -->
+
+<!-- The literalism about structure which arises from this confusion, which doomed symbolic AI, is being resurrected in contemporary interpretability research. -->
+
+
+
 <!-- The goal, to understand what a neural net "knows" and what it is doing under the hood, is just the natural extension of the questions philosophers, neuroscientists and psychologists have always asked about human cognition. -->
     
 
- In its efforts to decompile the rules, knowledge and algorithms inside a neural net, interpretability research is, to its detriment, a refuge for symbolic thinking about cognition. And the problem with the symbolic mindset is that it confuses what is out in the world with what is in our model.
+
+
+
+
 
 <!-- 
  arguing that it is asking the wrong question. Instead of "Where are the symbolic representations of the world's structure in a neural net?", we should ask what that structure really amounts to, and why it is so hard to pin down.
@@ -138,19 +235,7 @@ or: i -->
 
 <!-- This is a series of essays about interpretability, how it rests on a symbolic way of thinking about cognition, and why it is not as good an idea as it seems.  -->
 
-
-I wrote a piece for Noema about [the 20th thinkers associated with this kind of scepticism]() a few years ago; the goal here is to approach the topic in a format more tolerant to technical detail. In particular, I want to write about the role conditional independence, effective theories, and statistical mechanics play in the story. As these topics suggest, I think statistical physics (rather than software engineering) is a good place to look for intuitions about cognition. Emergence, for example, is a key concept in condensed matter theory, where it is understood not just conceptually, but in very precise, quantitative terms.
-
 <!-- introducing the distinction between form and content (syntax and semantics) through the analogy of Echo versus an echo, but here I want to write for a more technical audience, where I can say more about the mathematical tools I think that should be brought to bear. These are things like conditional independence, effective theories, and statistical mechanics. -->
-
-Contents:
-
-1. [Gilbert Ryle, the average taxpayer and the Big Mistake of a Special Kind](/1-the-error.md)
-2. [Edwin Jaynes, the Bayesian mind, and the mind projection fallacy](/2-the-error-part-2.md)
-3. [Statistical mechanics, entropy, and the manifest image](/4-stat-mech.md)
-4. [The Cartesian intuition, essentialism and false dichotomies](/3-the-dichotomy.md)
-5. [Interpretability, its successes and the hard question](/4-problem.md)
-6. [The route to an answer](/5-solution.md)
 
 <!-- To use a computational analogy that dominated thinking in the second half of the 20th century, the goal of interpretability is to find the software implicit in a neural network's parameters.
     In this sense, interpretability research conforms to the vision of symbolic, or "Good Old Fashioned" AI, which analogously tries to determine and (reproduce in silico) the mind's software running on the brain's hardware.
