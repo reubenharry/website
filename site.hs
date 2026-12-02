@@ -91,7 +91,7 @@ siteRules includeDrafts = do
             posts <- recentFirst
                  =<< filterM (isIncluded includeDrafts)
                  =<< loadAll blogPattern
-            seriesItems <- mapM makeItem =<< loadSeriesGroups
+            seriesItems <- mapM makeItem =<< loadSeriesGroups includeDrafts
             let hasSeries = if null seriesItems
                     then mempty
                     else constField "hasSeries" "yes"
@@ -109,7 +109,9 @@ siteRules includeDrafts = do
     create ["stuff/index.html"] $ do
         route idRoute
         compile $ do
-            posts <- recentFirst =<< loadAll stuffPattern
+            posts <- recentFirst
+                 =<< filterM (isIncluded includeDrafts)
+                 =<< loadAll stuffPattern
             let ctx = listField "posts" postCtx (return posts)
                    <> listField "series" seriesGroupCtx (return [])
                    <> constField "title" "Misc"
@@ -295,9 +297,9 @@ data Sibling = Sibling
 readOrder :: Maybe String -> Int
 readOrder = maybe maxBound (fromMaybe maxBound . readMaybe)
 
-loadSeriesGroups :: Compiler [SeriesGroup]
-loadSeriesGroups = do
-    posts <- loadAll blogPattern
+loadSeriesGroups :: Bool -> Compiler [SeriesGroup]
+loadSeriesGroups includeDrafts = do
+    posts <- filterM (isIncluded includeDrafts) =<< loadAll blogPattern
     named <- mapM annotate posts
     let members = [ann | Just ann <- named]
         grouped = groupBy onAnn (sortOn annName members)
@@ -396,10 +398,13 @@ seriesSiblings name = do
     ids <- getMatches blogPattern
     fmap (sortOn sibOrder . concat) $ mapM one ids
   where
+    -- Only link to chapters that have a route in this build (drafts are
+    -- unmatched when INCLUDE_DRAFTS is off, so they drop out of nav).
     one ident = do
         meta <- getMetadata ident
-        pure $ case lookupString "series" meta of
-            Just n | n == name ->
+        mRoute <- getRoute ident
+        pure $ case (mRoute, lookupString "series" meta) of
+            (Just _, Just n) | n == name ->
                 [ Sibling
                     (readOrder (lookupString "seriesOrder" meta))
                     ident
